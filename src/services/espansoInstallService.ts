@@ -56,7 +56,7 @@ export async function checkEspansoInstalled(): Promise<boolean> {
     if (result.trim().length > 0) {
       // 如果找到 espanso 命令，再检查状态
       try {
-        const statusResult = await adapter.executeCommand('espanso status');
+        await adapter.executeCommand('espanso status');
         // 如果可以执行 status 命令且没有错误，则认为 espanso 已安装且正在运行
         cachedInstallStatus = true;
         return true;
@@ -82,12 +82,6 @@ export async function checkEspansoInstalled(): Promise<boolean> {
  */
 export function getOSType(): 'windows' | 'macos' | 'linux' | 'unknown' {
   try {
-    // 使用平台适配器工厂获取适配器实例
-    const adapter = PlatformAdapterFactory.getInstance();
-    
-    // 创建一个已经解析的缓存值，用于存储平台信息
-    let cachedPlatform: string | null = null;
-    
     // 尝试从navigator.platform获取平台信息（这是同步的）
     const navigatorPlatform = navigator.platform.toLowerCase();
     

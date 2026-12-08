@@ -8,9 +8,14 @@ const fsSync = require('fs'); // 保留 fsSync 用于日志等同步操作
 const os = require('os');
 const yaml = require('js-yaml'); // **新增：导入 YAML 库**
 
-// --- 日志记录设置 (保持不变) ---
+// --- 日志记录设置 ---
 const homeDir = os.homedir();
-const logDir = path.join(homeDir, 'Desktop', 'espanso-logs'); // 日志目录改为桌面，方便查找
+let logDir;
+try {
+  logDir = app.getPath('logs');
+} catch (err) {
+  logDir = path.join(homeDir, 'Library', 'Logs', 'Easy Espanso');
+}
 if (!fsSync.existsSync(logDir)) {
   try {
     fsSync.mkdirSync(logDir, { recursive: true });

@@ -60,8 +60,6 @@ export async function serializeYaml(data: YamlData): Promise<string> {
 function removeCircularReferences(obj: any): any {
     // 使用Map跟踪对象路径，帮助调试
     const seen = new WeakMap();
-    const paths: string[] = [];
-    let currentPath = '';
     
     function deepClean(value: any, path: string): any {
         // 处理基本类型

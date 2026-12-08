@@ -3,22 +3,18 @@ import { useEspansoStore } from '@/store/useEspansoStore'; // 引入重构后的
 import { toast } from 'vue-sonner';
 import ClipboardManager from '@/utils/ClipboardManager';
 import TreeNodeRegistry from '@/utils/TreeNodeRegistry'; // 假设这个注册表仍然用于展开/折叠状态
-import type { TreeNodeItem } from '@/components/ConfigTree.vue'; // 假设 TreeNodeItem 类型不变 (需要确认或调整)
 import { findParentNodeInTree, findNodeById } from '@/utils/configTreeUtils'; // 引入查找父节点工具函数
-import { Match } from '@/types/core/espanso.types';
+import type { Match } from '@/types/core/espanso.types';
 import { determineSnippetPosition, focusTriggerInput } from '@/utils/snippetPositionUtils';
 import * as platformService from '@/services/platformService';
 
-// --- MenuItem Interface (保持不变) ---
-interface MenuItem {
-  label: string;
-  icon?: any;
-  action?: () => void;
-  separator?: boolean;
-  disabled?: boolean;
-  variant?: 'destructive';
-  show?: boolean;
-  shortcut?: string;
+interface TreeNodeItem {
+  id: string;
+  type: 'folder' | 'file' | 'match';
+  name: string;
+  children?: TreeNodeItem[];
+  match?: Match;
+  path?: string;
 }
 
 export function useContextMenu(props: { node: TreeNodeItem | null } | { getNode: () => TreeNodeItem | null }) {
@@ -102,7 +98,7 @@ export function useContextMenu(props: { node: TreeNodeItem | null } | { getNode:
       return;
     }
 
-    const { item: clipboardItem, operation } = ClipboardManager.getItem();
+    const { item: clipboardItem } = ClipboardManager.getItem();
     if (!clipboardItem) {
       toast.error('剪贴板为空');
       return;

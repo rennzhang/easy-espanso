@@ -1,11 +1,10 @@
 import * as platformService from './platformService'; // 用于文件系统操作
 import * as yamlService from './yamlService';         // 用于 YAML 解析/序列化
-import * as configService from './configService';     // 用于获取配置路径等
 
 // 核心类型 (假设已移至 types/core/)
 import type { Match } from '@/types/core/espanso.types';
 import type { GlobalConfig, EspansoMatchYaml } from '@/types/core/espanso-format.types';
-import type { ConfigTreeNode, ConfigFileNode } from '@/types/core/ui.types';
+import type { ConfigTreeNode } from '@/types/core/ui.types';
 import type { YamlData, FileSystemNode } from '@/types/core/preload.types';
 
 // 工具函数 (假设已重构)

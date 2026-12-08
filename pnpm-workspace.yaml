@@ -1,6 +1,6 @@
 packages:
   - '.'
-ignoredBuiltDependencies:
-  - electron
-  - esbuild
-  - vue-demi
+allowBuilds:
+  electron: true
+  esbuild: true
+  vue-demi: true

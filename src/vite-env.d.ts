@@ -1,15 +1,16 @@
 /// <reference types="vite/client" />
 
-import { EspansoFile } from "./espanso-format.types";
-import { FileInfo } from '@/types/preload';
+import type { PreloadApi } from '@/types/core/preload.types';
 
 
-// 扩展Window接口以包含Preload API
-declare interface Window {
-  preloadApi?: PreloadApi;
-  utools?: {
-    showNotification?: (text: string) => void;
-  };
+declare global {
+  // 扩展Window接口以包含Preload API
+  interface Window {
+    preloadApi?: PreloadApi;
+    utools?: {
+      showNotification?: (text: string) => void;
+    };
+  }
 }
 
 // 支持.vue文件导入
@@ -24,3 +25,5 @@ interface HTMLInputElement {
   webkitdirectory?: boolean;
   webkitRelativePath?: string;
 }
+
+export {};
